@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-// import { Home } from './components/home'
+import {LoaderCircle} from 'lucide-react';
 
 function weatherCategory(weatherData){
   const code= weatherData?.current?.condition?.code
@@ -105,7 +105,7 @@ function App() {
 
 
   if(!weather){
-    return <h1>Loading</h1>
+    return <LoaderCircle className="loading"/>
   }
 
   function handleSearch(e){
@@ -151,7 +151,7 @@ return (
     </header>
 
    {isLoading?
-    (<h1>Loading...</h1>): (weather && (
+    (<LoaderCircle className="loading"/>): (weather && (
       <>
         <section className='mid-section'>
           <div className="temp">
